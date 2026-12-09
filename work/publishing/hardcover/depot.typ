@@ -1,0 +1,20 @@
+// KBR's Dutch non-periodical form, SHA-256 recorded beside the build command.
+#set page(paper: "a4", margin: 0pt)
+#set text(font: "IBM Plex Sans", size: 10pt, lang: "nl")
+#place(top + left, image("/dist-book/hardcover/depot/kbr-form.pdf", width: 100%))
+#let entry(x, y, value) = place(top + left, dx: x, dy: y, value)
+#entry(296pt, 115pt, [MARCEL SAMYN])
+#entry(296pt, 131pt, [KALON SOLUTIONS BV])
+#if "contact-file" in sys.inputs {
+  let contact = json(sys.inputs.at("contact-file"))
+  entry(296pt, 147pt, contact.street)
+  entry(296pt, 163pt, contact.city)
+  entry(296pt, 211pt, contact.phone)
+  entry(296pt, 227pt, contact.email)
+}
+#entry(181pt, 294pt, [UITGEVER])
+#entry(85pt, 404pt, [SAMYN, MARCEL])
+#entry(242pt, 428pt, text(size: 9pt)[Sacred Struggle: Finding meaning in a world run by machines])
+#entry(85pt, 439pt, text(size: 9pt)[Gebonden uitgave, 176 bladzijden])
+#entry(383pt, 450pt, [×])
+#entry(252pt, 560pt, [16522 /])

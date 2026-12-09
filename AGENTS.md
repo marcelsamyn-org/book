@@ -130,3 +130,5 @@ A release freezes one edition of the book. The tag is the edition; the attachmen
 - The final v1.0.0 paperback uses `work/publishing/paperback-v1.0.0.yaml` and template `9789083807805-groundwood-176p.pdf`: 176 pages, Groundwood, matte, 6 × 9 inches. The default cover config remains a design concept.
 - Generated print PNGs, proofs, full-resolution upscales, exact production cover, and one-off preparation recipes belong in the v1.0.0 GitHub release publishing archive, not Git. Restore the two print PNGs using the checksum-verified commands in the publishing README before building the v1.0.0 proof. Keep the printer template in Git as a source input. Do not rebuild or move a frozen release tag to include later publishing records.
 - This repository and its release assets are public. Keep credentials, signed URLs, private financial/identity data, and tax-profile details out of publishing records.
+
+- For a paperback reprint, start with the November approved pair in `work/publishing/paperback-revision/`. For the A5 foil hardcover, start with `work/publishing/hardcover/README.md`. Its publication build requires the hardcover ISBN and its own KBR deposit number.

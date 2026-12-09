@@ -6,6 +6,7 @@
 // The print interior (`--input print=true`) is printed black and white, and
 // IngramSpark wants every color and image in it converted to grayscale.
 #let print = sys.inputs.at("print", default: "false") == "true"
+#let hardcover = sys.inputs.at("binding", default: "paperback") == "hardcover"
 #let tone(color) = if print { luma(color) } else { color }
 #let text-color(color) = if print { black } else { color }
 
@@ -149,8 +150,8 @@
 
   Version #version
 
-  #if print [
-    ISBN #print-isbn (paperback) \
+  #if print and hardcover and print-isbn == none [Hardcover proof] else if print [
+    ISBN #print-isbn (#if hardcover [hardcover] else [paperback]) \
     Legal deposit #legal-deposit
   ]
 
@@ -290,8 +291,14 @@
 ) = {
   set document(title: plain(title), author: plain(author))
   // Move the print text away from the binding without changing its measure.
-  let side-margins = if print { (inside: 0.90in, outside: 0.70in) } else { (x: 0.80in) }
-  set page(width: 6in, height: 9in, margin: (..side-margins, top: 0.86in, bottom: 0.92in))
+  let margins = if hardcover {
+    (inside: 20.66mm, outside: 15.58mm, top: 12.544mm, bottom: 14.068mm)
+  } else if print {
+    (inside: 0.90in, outside: 0.70in, top: 0.86in, bottom: 0.92in)
+  } else {
+    (x: 0.80in, top: 0.86in, bottom: 0.92in)
+  }
+  set page(width: if hardcover { 148mm } else { 6in }, height: if hardcover { 210mm } else { 9in }, margin: margins)
   set text(font: text-font, size: 10.2pt, fill: ink, lang: "en", region: "US", number-type: "old-style")
   set text(costs: (hyphenation: 220%)) if print
   set par(justify: true, leading: 0.72em, spacing: 0.72em, first-line-indent: (amount: 1.3em, all: false))

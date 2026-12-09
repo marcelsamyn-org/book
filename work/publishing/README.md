@@ -2,13 +2,19 @@
 
 The [release tracker](ebook-release-tracker.md) records the last verified state at each store. The [v1.0.0 checklist](v1.0.0-release-checklist.md) records the frozen files and completed submission steps. These are dated observations, not live store status.
 
-## v1.0.0
+## Current print editions
+
+- **Paperback.** The [November production files and rebuild instructions](paperback-revision/README.md) reproduce the approved 6 × 9 edition. Boekenbank lists ISBN 9789083807805 as published on 11 November 2026 and printed on demand.
+- **Hardcover.** The [A5 production record](hardcover/README.md) links the printer’s drawing, editable design, three submitted proof files, ISBN status and KBR declaration. The physical proof and the sale edition are separate steps.
+- The [publisher’s print register](print-register.csv) records the assigned Belgian deposit numbers. An empty date means the date still needs documentary confirmation.
+
+## Original v1.0.0 submission
 
 - Manuscript commit/tag: `ecd140a00889aa60867f388221e27ae7bb3f9d81`, `v1.0.0`.
 - Reader stamp: **Version 2026-10-27 · 060dd4c**.
 - Paperback: ISBN **9789083807805**, 176 pages, 6 × 9 inches, Groundwood, matte, perfect bound, blank inside covers.
 - Scheduled store release: **11 November 2026**.
-- IngramSpark submission: **28 October 2026**, Creating Title Record. Metadata/content validation had no errors. Digital proof and distribution are still pending.
+- IngramSpark submission: **28 October 2026**, Creating Title Record. Metadata/content validation had no errors. This was the status on 28 October. The revised proof was approved on 10 November.
 
 Download the frozen files from the [v1.0.0 GitHub release](https://github.com/marcelsamyn-org/book/releases/tag/v1.0.0). The release includes the reading PDF, EPUB, print interior, introduction sample, final print cover, ebook cover JPEG, manifest, publishing archive, and SHA-256 checksums. The GitHub download is separate from retailer approval and the scheduled retail release.
 
@@ -38,7 +44,7 @@ unzip -n dist-book/releases/v1.0.0/sacred-struggle-publishing-v1.0.0.zip work/pu
 bun run cover:proof work/publishing/paperback-v1.0.0.yaml
 ```
 
-Stop if the checksum check fails. The resulting RGB design proof is not the CMYK production upload. Retrieve the exact submitted cover from the release when production bytes are needed.
+Stop if the checksum check fails. The resulting RGB design proof is not the CMYK production upload. The release contains the original October cover. Use the November production files above for the published paperback.
 
 To inspect other archived files, extract into a separate directory first:
 
