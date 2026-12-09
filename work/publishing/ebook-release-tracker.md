@@ -1,5 +1,7 @@
 # Sacred Struggle release and revision tracker
 
+For the 7 November paperback revision and 9 December Boekenbank status, see the [print records](README.md#current-print-editions).
+
 Release: **11 November 2026**. IngramSpark status last checked: **28 October 2026**; other stores last checked 27 October unless noted.
 
 ## v1.0.0 update in progress

@@ -10,6 +10,8 @@
     "research:dashboard": "bun run src/tools/research-dashboard.tsx",
     "build:site": "astro build",
     "book:export": "bun run export/build.ts",
+    "hardcover:print": "uv run export/hardcover/print.py",
+    "hardcover:verify": "uv run export/hardcover/verify-proof.py",
     "cover:proof": "bun run export/paperback/build.ts",
     "report:progress": "bun run src/publish/reportProgress.ts",
     "storyline:check": "bun run src/tools/storyline-check.ts",

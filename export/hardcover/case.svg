@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="349mm" height="246mm" viewBox="0 0 349 246">
+  <image x="0" y="0" width="167" height="246" preserveAspectRatio="none" xlink:href="back.jpg"/>
+  <rect x="167" width="15" height="246" fill="#222739"/>
+  <image x="182" y="0" width="167" height="246" preserveAspectRatio="none" xlink:href="front.jpg"/>
+  <!-- lettering -->
+</svg>
