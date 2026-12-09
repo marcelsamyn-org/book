@@ -17,4 +17,5 @@
 #entry(242pt, 428pt, text(size: 9pt)[Sacred Struggle: Finding meaning in a world run by machines])
 #entry(85pt, 439pt, text(size: 9pt)[Gebonden uitgave, 176 bladzijden])
 #entry(383pt, 450pt, [×])
+#entry(120pt, 512pt, [€49,00])
 #entry(252pt, 560pt, [16522 /])
