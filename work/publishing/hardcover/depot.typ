@@ -18,4 +18,6 @@
 #entry(85pt, 439pt, text(size: 9pt)[Gebonden uitgave, 176 bladzijden])
 #entry(383pt, 450pt, [×])
 #entry(120pt, 512pt, [€49,00])
-#entry(252pt, 560pt, [16522 /])
+#entry(181pt, 536pt, [2026])
+#entry(209pt, 560pt, [2026])
+#entry(252pt, 560pt, [16522 / 02])
