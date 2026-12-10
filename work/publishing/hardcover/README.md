@@ -8,7 +8,7 @@ The approved Belgian consumer price is **€49 including VAT**, with customer po
 
 ## ISBN and publication
 
-Boekenbank acknowledged the hardcover ISBN application on 9 December 2026. The publisher plans to release the hardcover before the end of 2026. The ISBN assignment and exact release date are pending. Use the assigned hardcover ISBN on its copyright page, back-cover barcode and title record. The paperback ISBN is 9789083807805.
+Meta4Books assigned **978-90-838078-1-2** (EAN-13 **9789083807812**) to the English hardback on 10 December 2026. The publisher plans to release it before the end of 2026. The exact release date is pending. The paperback ISBN is 9789083807805.
 
 The publisher assigned **D/2026/16522/02** to the hardcover, the second publication in its 2026 register. Use this number on the copyright page. If the public release moves into 2027, review the register and the print files before authorizing the run.
 
