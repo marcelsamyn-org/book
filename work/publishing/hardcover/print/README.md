@@ -1,6 +1,6 @@
 # A5 foil hardcover print files
 
-The three PDFs in [frozen](frozen/) are the exact files Marcel sent to Boekdrukken for the finished proof. The printer confirmed its file check on 9 December 2026. These files preserve what the printer received, including “Hardcover proof” on the copyright page. Use the production build below for the sale edition once the identifiers are confirmed.
+The three PDFs in [frozen](frozen/) are the exact files Marcel sent to Boekdrukken for the finished proof. The printer confirmed its file check on 9 December 2026. These files preserve what the printer received, including “Hardcover proof” on the copyright page. The separate [production set](production/) contains the three files sent to Boekdrukken on 10 December 2026 for the later run. The printer must wait for the publisher’s proof approval and order quantity.
 
 ## Restore the sent files
 
@@ -35,11 +35,14 @@ The three new files go in `dist-book/hardcover/rebuilt/proof/`. The comparison c
 
 ## Prepare the publication files
 
-Use the ISBN assigned to the hardcover, its confirmed KBR legal deposit number and the desired version date. In the following command, the three shell variables stand for those confirmed values.
+To recover the exact three printer attachments, use [production/](production/) and verify its manifest. To rebuild the same edition from its sources, run these commands from the repository root.
 
 ```sh
-bun run hardcover:print --isbn "$HARDCOVER_ISBN" --depot "$HARDCOVER_DEPOT" --date "$HARDCOVER_BUILD_DATE"
+(cd work/publishing/hardcover/print/production && shasum -a 256 -c SHA256SUMS)
+bun run hardcover:print --isbn 978-90-838078-1-2 --depot D/2026/16522/02 --date 2026-12-10
 ```
+
+The printer received the original vector foil mask in this set. Its SHA-256 matches the proof mask. The interior and colour cover have distinct filenames that identify the hardcover ISBN and the later run.
 
 The date uses YYYY-MM-DD. The build writes to `dist-book/hardcover/rebuilt/production/`. It substitutes the hardcover ISBN and legal deposit number for the proof wording on page 2. The colour cover carries the ISBN and its EAN-13 in a white panel at the lower right of the back board. The barcode uses only the black plate. The build renders the finished CMYK sheet at 300 dpi, checks the bars for 100% black ink and scans the number. It also checks the interior page count against the printer’s drawing. Inspect the pages, colour cover, foil alignment and barcode at print size before sending an updated edition.
 
