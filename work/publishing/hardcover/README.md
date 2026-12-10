@@ -12,6 +12,12 @@ Meta4Books assigned **978-90-838078-1-2** (EAN-13 **9789083807812**) to the Engl
 
 The publisher assigned **D/2026/16522/02** to the hardcover, the second publication in its 2026 register. Use this number on the copyright page. If the public release moves into 2027, review the register and the print files before authorizing the run.
 
+## Boekenbank
+
+On 10 December 2026 Boekenbank showed Marcel Samyn as the author, €49 as the Belgian consumer price and “Nog niet verschenen” as the hardcover’s status. The record includes the synopsis, back-cover text, front and back cover images, and the introduction from the v1.0.0 release. Update the availability and publication date when sale copies are released. [Hardcover listing](https://www.boekenbank.be/titels/sacred-struggle/abd4411d-8520-4836-abdd-4ef890adc0f4)
+
+For the catalogue images, render the sale cover and foil mask at 254 dpi (10 pixels per millimetre). Crop each board to 1440 × 2160 pixels, starting at (150, 150) for the back and (1900, 150) for the front, measured from the top left. For the front preview, colour the foil areas RGB (205, 164, 92) before cropping. Use the separate foil mask PDF for printing.
+
 ## Wettelijk Depot
 
 The hardcover needs its own deposit because the binding and trim changed. Reserve two finished sale copies and send them to KBR within 15 working days of Belgian publication. The proof and paperback have separate records. [KBR deposit instructions](https://www.kbr.be/nl/wettelijk-depot/)
