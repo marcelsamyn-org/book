@@ -2,6 +2,16 @@
 
 The three PDFs in [frozen](frozen/) are the exact files Marcel sent to Boekdrukken for the finished proof. The printer confirmed its file check on 9 December 2026. These files preserve what the printer received, including “Hardcover proof” on the copyright page. The separate [production set](production/) contains the three files sent to Boekdrukken on 10 December 2026 for the later run. The printer must wait for the publisher’s proof approval and order quantity.
 
+## Review the revised 192-page interior
+
+The A5 layout for review uses 19 mm above the body and 22 mm below it. The original proof used 12.544 mm and 14.068 mm. Both layouts use mirrored margins of 20.66 mm inside and 15.58 mm outside, with the same type sizes and spacing. The running heads and page numbers sit within the vertical margins.
+
+```sh
+bun run hardcover:print --revised-interior --isbn 978-90-838078-1-2 --depot D/2026/16522/02 --date 2026-12-24
+```
+
+This writes only the interior to `dist-book/hardcover/rebuilt/production/revised-margins/`. The 192 pages include the blank before Part Two and the final blank. Before ordering, ask Boekdrukken for the price and case drawing for 192 pages on 90 gsm PaperWise. Check the spine, cover and foil positions against that drawing. The archived 176-page files below reproduce the earlier order.
+
 ## Restore the sent files
 
 A checkout includes the PDFs and the [SHA-256 manifest](frozen/SHA256SUMS). Verify them before resupplying the proof.

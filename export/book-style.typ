@@ -292,7 +292,12 @@
   set document(title: plain(title), author: plain(author))
   // Move the print text away from the binding without changing its measure.
   let margins = if hardcover {
-    (inside: 20.66mm, outside: 15.58mm, top: 12.544mm, bottom: 14.068mm)
+    let sides = (inside: 20.66mm, outside: 15.58mm)
+    if sys.inputs.at("revised-margins", default: "false") == "true" {
+      (..sides, top: 19mm, bottom: 22mm)
+    } else {
+      (..sides, top: 12.544mm, bottom: 14.068mm)
+    }
   } else if print {
     (inside: 0.90in, outside: 0.70in, top: 0.86in, bottom: 0.92in)
   } else {

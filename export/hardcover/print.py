@@ -74,6 +74,8 @@ def parse_arguments() -> argparse.Namespace:
     parser.add_argument("--isbn", help="Assigned hardcover ISBN, optionally with official hyphenation")
     parser.add_argument("--depot", help="Confirmed legal deposit number from the publisher's register")
     parser.add_argument("--date", type=date.fromisoformat, help="Date for the production version line (YYYY-MM-DD)")
+    parser.add_argument("--revised-interior", action="store_true",
+                        help="Build only the wider-margin A5 interior for review, without the 176-page case.")
     args = parser.parse_args()
     if any([args.isbn, args.depot, args.date]):
         if not all([args.isbn, args.depot, args.date]):
@@ -81,6 +83,8 @@ def parse_arguments() -> argparse.Namespace:
         check_isbn(args.isbn)
         if not re.fullmatch(r"D/[0-9]{4}/16522/[0-9]+", args.depot) or args.depot == "D/2026/16522/01":
             parser.error("Supply Kalon's hardcover legal deposit number from the publisher's register.")
+    if args.revised_interior:
+        return args
     if not args.profile.is_file() or hashlib.sha256(args.profile.read_bytes()).hexdigest() != PROFILE_SHA256:
         parser.error(f"Set --profile or FOGRA39_PROFILE to CoatedFOGRA39.icc, SHA-256 {PROFILE_SHA256}.")
     return args
@@ -129,17 +133,31 @@ def rebuild() -> None:
     args = parse_arguments()
     edition = "production" if args.isbn else "proof"
     dest = ROOT / "dist-book/hardcover/rebuilt" / edition
+    if args.revised_interior:
+        dest = dest / "revised-margins"
     dest.mkdir(parents=True, exist_ok=True)
     interior_name = f"Sacred-Struggle-A5-interior-{edition}.pdf"
     with tempfile.TemporaryDirectory(dir=dest) as scratch:
         tmp = Path(scratch)
         flags = ["--input", "print=true", "--input", "binding=hardcover"]
+        if args.revised_interior:
+            flags += ["--input", "revised-margins=true"]
         if args.isbn:
             flags += ["--input", f"isbn={args.isbn}", "--input", f"depot={args.depot}",
                       "--input", f"version={args.date} · 060dd4c"]
         compile_pdf_or_svg(SOURCES / "interior.typ", tmp / "interior.pdf", "--no-pdf-tags", *flags)
         pdfwrite(tmp / "interior.pdf", tmp / interior_name, "-dCompatibilityLevel=1.4", *INK,
                  "-dAutoFilterGrayImages=false", "-dGrayImageFilter=/FlateEncode", "-dDownsampleGrayImages=false")
+
+        with pikepdf.open(tmp / interior_name) as interior:
+            pages = len(interior.pages)
+        if args.revised_interior:
+            target = dest / f"Sacred-Struggle-A5-{edition}-{pages}p.pdf"
+            (tmp / interior_name).replace(target)
+            print(f"Built {target.relative_to(ROOT)}. Confirm the case drawing before printing.")
+            return
+        if pages != 176:
+            raise ValueError("The page count changed. Obtain a matching case drawing before preparing print files.")
 
         compile_pdf_or_svg(LAYOUT / "lettering.typ", tmp / "lettering.svg")
         lettering = (tmp / "lettering.svg").read_text()
@@ -155,9 +173,6 @@ def rebuild() -> None:
 
         wrap_art(SOURCES / "artwork/foil-mask.svg", tmp / "foil.pdf")
         pdfwrite(tmp / "foil.pdf", tmp / FOIL, "-dCompatibilityLevel=1.4", *INK)
-        info = run("pdfinfo", tmp / interior_name)
-        if not re.search(r"^Pages:\s+176$", info, re.M):
-            raise ValueError("The page count changed. Obtain a matching case drawing before preparing print files.")
         if args.isbn:
             digits = check_isbn(args.isbn)
             add_barcode(tmp, args.isbn, digits)
